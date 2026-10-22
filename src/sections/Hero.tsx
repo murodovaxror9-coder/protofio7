@@ -1,13 +1,7 @@
-import { motion } from 'framer-motion'
-import { ArrowRight, Download, Mail } from 'lucide-react'
-import { Badge } from '../components/ui/Badge'
+import { Download } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons'
 import { profile } from '../data/profile'
-import { stats } from '../data/stats'
-import { useCountUp } from '../hooks/useCountUp'
-import { useLanguage } from '../hooks/useLanguage'
 import { useT } from '../hooks/useT'
-import { useTypingEffect } from '../hooks/useTypingEffect'
 import { isLinkAvailable } from '../utils/projectUrl'
 
 const socialLinks = [
@@ -15,96 +9,46 @@ const socialLinks = [
   { icon: LinkedinIcon, href: profile.linkedin.url, label: 'LinkedIn' },
 ].filter((social) => isLinkAvailable(social.href))
 
-function StatCounter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
-  const count = useCountUp(value, true)
-  return (
-    <div className="flex flex-col items-center gap-1 sm:items-start">
-      <span className="text-3xl font-bold sm:text-4xl">
-        <span className="gradient-text">{count}</span>
-        <span className="gradient-text">{suffix}</span>
-      </span>
-      <span className="text-xs font-medium text-white/50 light:text-black/60">{label}</span>
-    </div>
-  )
-}
-
 export function Hero() {
   const t = useT()
-  const { dict } = useLanguage()
-  const typedRole = useTypingEffect(dict.hero.typingRoles as unknown as string[])
 
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]" />
-      <div className="glow-orb -left-24 top-10 h-72 w-72 bg-blue-500" />
-      <div className="glow-orb right-0 top-40 h-72 w-72 bg-cyan-400" />
+    <section id="top" className="pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+        <img
+          src="/profile-photo.webp"
+          alt={profile.name}
+          width={128}
+          height={128}
+          fetchPriority="high"
+          decoding="async"
+          className="mx-auto h-28 w-28 rounded-full object-cover ring-1 ring-line sm:h-32 sm:w-32"
+        />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Badge>
-              <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />
-              {t('hero.badge')}
-            </Badge>
-          </motion.div>
+        <p className="mt-6 flex items-center justify-center gap-2 text-[0.95rem] text-muted">
+          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+          {t('hero.badge')}
+        </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
-          >
-            {t('hero.greeting')} <span className="gradient-text">Axror Murodov</span>
-          </motion.h1>
+        <h1 className="display mt-3 text-[clamp(2.4rem,6vw,3.5rem)] leading-tight">{profile.name}</h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-3 flex h-8 items-center font-mono text-lg text-cyan-400 sm:text-xl"
-          >
-            {typedRole}
-            <span className="typing-cursor h-6" />
-          </motion.div>
+        <p className="mt-3 text-xl font-medium text-accent">
+          {t('hero.role')}, {t('hero.city')}
+        </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-5 max-w-lg text-base text-white/60 light:text-black/60"
-          >
-            {t('hero.description')}
-          </motion.p>
+        <p className="mx-auto mt-4 max-w-[52ch] text-muted">{t('hero.description')}</p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-[#0a0a0f] shadow-lg shadow-blue-500/25 transition-all hover:brightness-110"
-            >
-              {t('hero.ctaPrimary')} <ArrowRight size={16} />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold transition-all hover:border-blue-400/60 hover:bg-white/5"
-            >
-              <Mail size={16} /> {t('hero.ctaSecondary')}
-            </a>
-            <a
-              href="/resume.pdf"
-              download
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold transition-all hover:border-cyan-400/60 hover:bg-white/5"
-            >
-              <Download size={16} /> {t('hero.ctaResume')}
-            </a>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a href="#projects" className="btn btn-primary">
+            {t('hero.ctaPrimary')}
+          </a>
+          <a href="#contact" className="btn btn-outline">
+            {t('hero.ctaSecondary')}
+          </a>
+          <a href="/resume.pdf" download className="btn btn-outline">
+            <Download size={17} aria-hidden="true" /> {t('hero.ctaResume')}
+          </a>
+          <span className="flex items-center gap-1">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -112,41 +56,13 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-blue-400/60 hover:text-white light:text-black/70"
+                className="flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:text-accent"
               >
-                <social.icon size={18} />
+                <social.icon size={20} />
               </a>
             ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-12 flex justify-center gap-10 border-t border-white/10 pt-8 sm:justify-start"
-          >
-            {stats.map((stat) => (
-              <StatCounter key={stat.id} value={stat.value} suffix={stat.suffix} label={t(stat.labelKey)} />
-            ))}
-          </motion.div>
+          </span>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-blue-500/10"
-        >
-          <img
-            src="/profile-photo.webp"
-            alt="Axror Murodov"
-            width={900}
-            height={900}
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
-        </motion.div>
       </div>
     </section>
   )

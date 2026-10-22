@@ -9,7 +9,7 @@ import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useT } from '../hooks/useT'
 
-const sectionIds = navItems.map((item) => item.id)
+const sectionIds = navItems.map((item) => (item.id === 'ai' ? 'ai-tools' : item.id))
 
 export function Navbar() {
   const t = useT()
@@ -27,33 +27,27 @@ export function Navbar() {
   }, [])
 
   const closeMenu = () => setIsMenuOpen(false)
+  const isActive = (id: string) => isHome && (activeId === id || (id === 'ai' && activeId === 'ai-tools'))
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        isScrolled ? 'bg-[#0a0a0f]/80 light:bg-white/80 backdrop-blur-lg border-b border-white/10' : ''
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
+        isScrolled || isMenuOpen ? 'border-b border-line bg-paper/90 backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <a href="/#top" className="flex flex-col leading-none">
-          <span className="text-lg font-bold tracking-tight">
-            {profile.name.split(' ')[0]} <span className="gradient-text">{profile.name.split(' ')[1]}</span>
-          </span>
-          <span className="font-mono text-[12px] font-medium tracking-[0.2em] text-white/50 light:text-black/60">
-            FULL STACK DEVELOPER
-          </span>
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+        <a href="/#top" className="flex items-center gap-2.5 rounded-md">
+          <span className="display text-[1.05rem]">{profile.name}</span>
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              aria-current={isHome && activeId === item.id ? 'true' : undefined}
-              className={`text-sm font-medium transition-colors hover:text-white light:hover:text-black ${
-                isHome && activeId === item.id
-                  ? 'text-cyan-300 light:text-cyan-700'
-                  : 'text-white/70 light:text-black/70'
+              aria-current={isActive(item.id) ? 'true' : undefined}
+              className={`text-[0.95rem] font-medium underline-offset-[6px] transition-colors hover:text-ink ${
+                isActive(item.id) ? 'text-ink underline decoration-accent decoration-2' : 'text-muted'
               }`}
             >
               {t(item.labelKey)}
@@ -61,25 +55,23 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <LanguageToggle />
           <ThemeToggle />
-          <a
-            href="/#contact"
-            className="rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#0a0a0f] shadow-lg shadow-blue-500/25 transition-all hover:brightness-110"
-          >
+          <a href="/#contact" className="btn btn-primary ml-1 px-4 py-2.5">
             {t('nav.hireMe')}
           </a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
             aria-label="Menu"
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-line"
           >
             {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -92,24 +84,21 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/10 bg-[#0a0a0f] light:bg-white md:hidden"
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden lg:hidden"
           >
-            <div className="flex flex-col gap-1 px-5 py-4">
+            <div className="flex flex-col px-5 pb-5 sm:px-8">
               {navItems.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
                   onClick={closeMenu}
-                  className="rounded-lg px-3 py-3 text-sm font-medium text-white/80 hover:bg-white/5 light:text-black/80"
+                  className="border-t border-line py-3.5 font-medium"
                 >
                   {t(item.labelKey)}
                 </a>
               ))}
-              <a
-                href="/#contact"
-                onClick={closeMenu}
-                className="mt-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-5 py-3 text-center text-sm font-semibold text-[#0a0a0f]"
-              >
+              <a href="/#contact" onClick={closeMenu} className="btn btn-primary mt-3">
                 {t('nav.hireMe')}
               </a>
             </div>

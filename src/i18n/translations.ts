@@ -14,7 +14,8 @@ export const translations = {
     hero: {
       badge: 'Ish uchun ochiqman',
       greeting: 'Salom, men',
-      role: 'Full Stack Developer',
+      role: 'Full Stack dasturchi',
+      city: 'Toshkent',
       typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer'],
       description:
         "Zamonaviy, tez va chiroyli veb-ilovalar yarataman. React, TypeScript, Tailwind CSS va Node.js — mening kundalik qurollarim.",
@@ -75,6 +76,7 @@ export const translations = {
       },
     },
     projects: {
+      label: 'Mening loyiham',
       title: 'Formo',
       subtitle: 'Shaxsiy dizayndagi sport formalari',
       intro:
@@ -87,10 +89,10 @@ export const translations = {
       formSizePlaceholder: 'O‘lchamni tanlang',
       sizeOptions: ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
       formNote: 'Dizayn / klub nomi / qo‘shimcha izoh',
-      formSubmit: 'Yuborish',
+      formSubmit: 'So‘rov yuborish',
       formSending: 'Yuborilmoqda...',
       formSuccess: 'So‘rovingiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.',
-      formError: 'Xatolik yuz berdi. Iltimos, birozdan so‘ng qayta urinib ko‘ring.',
+      formError: 'Yuborilmadi. Internet aloqasini tekshirib, qayta yuboring.',
     },
     testimonials: {
       title: 'Tavsiyalar',
@@ -113,14 +115,14 @@ export const translations = {
       title: 'Bog‘lanish',
       subtitle: 'Loyihangiz bormi? Yozing!',
       description:
-        'Savol, taklif yoki hamkorlik bo‘yicha murojaat uchun quyidagi forma orqali yoki to‘g‘ridan-to‘g‘ri email/Telegram orqali bog‘laning.',
+        'Savol, taklif yoki hamkorlik bo‘yicha yozing. Email yoki Telegram orqali ham bog‘lanishingiz mumkin.',
       formName: 'Ismingiz',
       formEmail: 'Email manzilingiz',
       formMessage: 'Xabaringiz',
-      formSubmit: 'Yuborish',
+      formSubmit: 'Xabar yuborish',
       formSending: 'Yuborilmoqda...',
       formSuccess: 'Xabaringiz yuborildi! Tez orada javob beraman.',
-      formError: 'Xatolik yuz berdi. Iltimos, birozdan so‘ng qayta urinib ko‘ring.',
+      formError: 'Yuborilmadi. Internet aloqasini tekshirib, qayta yuboring.',
       emailLabel: 'Email',
       phoneLabel: 'Telefon',
       telegramLabel: 'Telegram',
@@ -149,12 +151,13 @@ export const translations = {
       projects: 'Formo',
       ai: 'AI Tools',
       contact: 'Contact',
-      hireMe: 'Hire Me',
+      hireMe: 'Hire me',
     },
     hero: {
       badge: 'Available for work',
       greeting: "Hi, I'm",
       role: 'Full Stack Developer',
+      city: 'Tashkent',
       typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer'],
       description:
         'I build modern, fast and beautiful web applications. React, TypeScript, Tailwind CSS and Node.js are my everyday tools.',
@@ -215,6 +218,7 @@ export const translations = {
       },
     },
     projects: {
+      label: 'My project',
       title: 'Formo',
       subtitle: 'Custom-designed sports uniforms',
       intro:
@@ -227,10 +231,10 @@ export const translations = {
       formSizePlaceholder: 'Choose a size',
       sizeOptions: ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
       formNote: 'Design / club name / notes',
-      formSubmit: 'Send',
+      formSubmit: 'Send request',
       formSending: 'Sending...',
       formSuccess: "Your request was received! We'll get back to you soon.",
-      formError: 'Something went wrong. Please try again in a moment.',
+      formError: 'Not sent. Check your connection and try again.',
     },
     testimonials: {
       title: 'Recommendations',
@@ -253,14 +257,14 @@ export const translations = {
       title: 'Contact',
       subtitle: 'Have a project? Let’s talk!',
       description:
-        'For questions, proposals or collaboration, reach out through the form below or directly via email/Telegram.',
+        'Write about a question, an offer or a collaboration. You can also reach me by email or Telegram.',
       formName: 'Your Name',
       formEmail: 'Your Email',
       formMessage: 'Your Message',
-      formSubmit: 'Send',
+      formSubmit: 'Send message',
       formSending: 'Sending...',
       formSuccess: "Your message was sent! I'll get back to you soon.",
-      formError: 'Something went wrong. Please try again in a moment.',
+      formError: 'Not sent. Check your connection and try again.',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       telegramLabel: 'Telegram',

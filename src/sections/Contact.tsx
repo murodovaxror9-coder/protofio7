@@ -1,8 +1,6 @@
-import { motion } from 'framer-motion'
-import { Loader2, Mail, MapPin, Phone, Send, MessageCircle } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { GlassCard } from '../components/ui/GlassCard'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { SectionShell } from '../components/ui/SectionHeading'
 import { profile } from '../data/profile'
 import { useT } from '../hooks/useT'
 import { isLinkAvailable } from '../utils/projectUrl'
@@ -16,18 +14,22 @@ export function Contact() {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
-  const contactCards = [
-    { icon: Mail, label: t('contact.emailLabel'), value: profile.email, href: `mailto:${profile.email}`, show: true },
-    { icon: Phone, label: t('contact.phoneLabel'), value: profile.phone, href: `tel:${profile.phone}`, show: isRealPhone },
+  const channels = [
+    { label: t('contact.emailLabel'), value: profile.email, href: `mailto:${profile.email}`, show: true },
     {
-      icon: MessageCircle,
+      label: t('contact.phoneLabel'),
+      value: profile.phone,
+      href: `tel:${profile.phone.replace(/\s/g, '')}`,
+      show: isRealPhone,
+    },
+    {
       label: t('contact.telegramLabel'),
       value: profile.telegram.label,
       href: profile.telegram.url,
       show: isLinkAvailable(profile.telegram.url),
     },
-    { icon: MapPin, label: t('contact.locationLabel'), value: profile.location, href: undefined, show: true },
-  ].filter((card) => card.show)
+    { label: t('contact.locationLabel'), value: profile.location, href: undefined, show: true },
+  ].filter((c) => c.show)
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -50,123 +52,93 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="08 / Contact" title={t('contact.title')} />
+    <SectionShell id="contact" title={t('contact.title')}>
+      <p className="max-w-[56ch] text-xl leading-relaxed">{t('contact.description')}</p>
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="text-base leading-relaxed text-white/60 light:text-black/60">{t('contact.description')}</p>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {contactCards.map((card) => {
-                const content = (
-                  <GlassCard hover className="flex h-full items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-400/20 text-cyan-300">
-                      <card.icon size={20} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs uppercase tracking-wide text-white/55 light:text-black/60">
-                        {card.label}
-                      </div>
-                      <div className="truncate text-sm font-medium">{card.value}</div>
-                    </div>
-                  </GlassCard>
-                )
-                return card.href ? (
-                  <a key={card.label} href={card.href} target="_blank" rel="noopener noreferrer">
-                    {content}
+      <div className="mt-10 grid gap-10 xl:grid-cols-2">
+        <dl className="m-0 border-b border-line">
+          {channels.map((c) => (
+            <div key={c.label} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line py-4">
+              <dt className="text-[0.95rem] text-muted">{c.label}</dt>
+              <dd className="m-0 font-medium">
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    className="text-link"
+                    {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {c.value}
                   </a>
                 ) : (
-                  <div key={card.label}>{content}</div>
-                )
-              })}
-            </div>
-          </motion.div>
-
-          <motion.form
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            onSubmit={handleSubmit}
-          >
-            <GlassCard className="space-y-5">
-              <div>
-                <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-white/50 light:text-black/60">
-                  {t('contact.formName')}
-                </label>
-                <input
-                  id="name"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none transition-colors focus:border-blue-400/60"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-white/50 light:text-black/60">
-                  {t('contact.formEmail')}
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none transition-colors focus:border-blue-400/60"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="mb-1.5 block text-xs font-medium text-white/50 light:text-black/60"
-                >
-                  {t('contact.formMessage')}
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  className="w-full resize-none rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none transition-colors focus:border-blue-400/60"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-[#0a0a0f] shadow-lg shadow-blue-500/25 transition-all hover:brightness-110 disabled:opacity-60"
-              >
-                {status === 'sending' ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" /> {t('contact.formSending')}
-                  </>
-                ) : (
-                  <>
-                    <Send size={16} /> {t('contact.formSubmit')}
-                  </>
+                  c.value
                 )}
-              </button>
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-              {status === 'success' && (
-                <p className="text-center text-sm font-medium text-emerald-400">{t('contact.formSuccess')}</p>
-              )}
-              {status === 'error' && (
-                <p className="text-center text-sm font-medium text-red-400">{t('contact.formError')}</p>
-              )}
-            </GlassCard>
-          </motion.form>
-        </div>
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label htmlFor="name" className="field-label">
+              {t('contact.formName')}
+            </label>
+            <input
+              id="name"
+              required
+              autoComplete="name"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              className="field bg-surface"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="email" className="field-label">
+              {t('contact.formEmail')}
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              autoComplete="email"
+              value={form.email}
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+              className="field bg-surface"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="message" className="field-label">
+              {t('contact.formMessage')}
+            </label>
+            <textarea
+              id="message"
+              required
+              rows={5}
+              value={form.message}
+              onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+              className="field resize-none bg-surface"
+            />
+          </div>
+
+          <button type="submit" disabled={status === 'sending'} className="btn btn-primary w-full sm:w-auto">
+            {status === 'sending' ? (
+              <>
+                <Loader2 size={17} className="animate-spin" aria-hidden="true" /> {t('contact.formSending')}
+              </>
+            ) : (
+              t('contact.formSubmit')
+            )}
+          </button>
+
+          <p role="status" className="min-h-6 text-[0.95rem] font-medium">
+            {status === 'success' && (
+              <span className="text-green-600 dark:text-green-400">{t('contact.formSuccess')}</span>
+            )}
+            {status === 'error' && <span className="text-red-600 dark:text-red-400">{t('contact.formError')}</span>}
+          </p>
+        </form>
       </div>
-    </section>
+    </SectionShell>
   )
 }

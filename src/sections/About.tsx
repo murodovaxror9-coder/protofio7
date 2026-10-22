@@ -1,86 +1,47 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, GraduationCap, Mail, MapPin } from 'lucide-react'
-import { GithubIcon } from '../components/ui/BrandIcons'
-import { GlassCard } from '../components/ui/GlassCard'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { SectionShell } from '../components/ui/SectionHeading'
 import { profile } from '../data/profile'
 import { useT } from '../hooks/useT'
 
 export function About() {
   const t = useT()
 
-  const infoItems = [
-    { icon: MapPin, label: t('about.locationLabel'), value: profile.location },
-    { icon: GraduationCap, label: t('about.affiliationLabel'), value: profile.affiliation },
-    { icon: Mail, label: t('about.emailLabel'), value: profile.email },
+  const facts = [
+    { label: t('about.locationLabel'), value: profile.location },
+    { label: t('about.affiliationLabel'), value: profile.affiliation },
+    {
+      label: t('about.emailLabel'),
+      value: (
+        <a href={`mailto:${profile.email}`} className="text-link">
+          {profile.email}
+        </a>
+      ),
+    },
+    {
+      label: t('about.githubTitle'),
+      value: (
+        <a href={profile.github.url} target="_blank" rel="noopener noreferrer" className="text-link break-all">
+          {profile.github.label}
+        </a>
+      ),
+    },
   ]
 
   return (
-    <section id="about" className="relative py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="01 / About" title={t('about.title')} />
-
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6 }}
-            className="space-y-4 text-base leading-relaxed text-white/70 light:text-black/70"
-          >
-            <p>{t('about.paragraph1')}</p>
-            <p>{t('about.paragraph2')}</p>
-            <p>{t('about.paragraph3')}</p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="grid gap-4"
-          >
-            {infoItems.map((item) => (
-              <GlassCard key={item.label} className="flex items-center gap-4" hover>
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-400/20 text-cyan-300">
-                  <item.icon size={20} />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wide text-white/55 light:text-black/60">
-                    {item.label}
-                  </div>
-                  <div className="text-sm font-medium">{item.value}</div>
-                </div>
-              </GlassCard>
-            ))}
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-10"
-        >
-          <a href={profile.github.url} target="_blank" rel="noopener noreferrer">
-            <GlassCard className="flex items-center justify-between gap-4" hover>
-              <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-400/20 text-cyan-300">
-                  <GithubIcon size={20} />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wide text-white/55 light:text-black/60">
-                    {t('about.githubTitle')}
-                  </div>
-                  <div className="text-sm font-medium">{profile.github.label}</div>
-                </div>
-              </div>
-              <ArrowUpRight size={18} className="shrink-0 text-white/55 light:text-black/60" />
-            </GlassCard>
-          </a>
-        </motion.div>
+    <SectionShell id="about" title={t('about.title')}>
+      <div className="max-w-[62ch] space-y-5">
+        <p className="text-xl leading-relaxed">{t('about.paragraph1')}</p>
+        <p className="text-muted">{t('about.paragraph2')}</p>
+        <p className="text-muted">{t('about.paragraph3')}</p>
       </div>
-    </section>
+
+      <dl className="mt-12 border-b border-line">
+        {facts.map((fact) => (
+          <div key={fact.label} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+            <dt className="text-[0.95rem] text-muted">{fact.label}</dt>
+            <dd className="m-0 font-medium">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </SectionShell>
   )
 }

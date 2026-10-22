@@ -8,7 +8,7 @@ export function LanguageToggle() {
       type="button"
       onClick={toggleLang}
       aria-label="Switch language"
-      className="flex h-10 items-center justify-center rounded-full border border-white/10 px-3 font-mono text-xs font-semibold tracking-wide text-current transition-colors hover:border-cyan-400/50 hover:bg-white/5"
+      className="flex h-10 min-w-10 items-center justify-center rounded-md border border-line px-2.5 text-[0.85rem] font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
     >
       {lang === 'uz' ? 'UZ' : 'EN'}
     </button>

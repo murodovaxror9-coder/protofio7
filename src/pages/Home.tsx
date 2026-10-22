@@ -1,7 +1,6 @@
 import { About } from '../sections/About'
 import { AITools } from '../sections/AITools'
 import { Contact } from '../sections/Contact'
-import { CurrentlyLearning } from '../sections/CurrentlyLearning'
 import { Experience } from '../sections/Experience'
 import { Hero } from '../sections/Hero'
 import { Projects } from '../sections/Projects'
@@ -15,7 +14,6 @@ export function Home() {
       <About />
       <TechStack />
       <Experience />
-      <CurrentlyLearning />
       <Projects />
       <AITools />
       <Testimonials />

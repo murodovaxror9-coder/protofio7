@@ -13,7 +13,7 @@ function App() {
     <ThemeProvider>
       <LanguageProvider>
         <BrowserRouter>
-          <div className="relative min-h-screen bg-[#0a0a0f] text-[#e4e4ec] light:bg-[#f7f7fb] light:text-[#16161f]">
+          <div className="relative min-h-screen bg-paper text-ink">
             <Navbar />
             <main>
               <Suspense fallback={null}>
