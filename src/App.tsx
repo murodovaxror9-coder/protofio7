@@ -1,6 +1,9 @@
 import { Suspense, lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from './components/ThemeProvider'
+import { AnimatedBackground } from './components/ui/AnimatedBackground'
+import { CursorGlow } from './components/ui/CursorGlow'
+import { ScrollProgress } from './components/ui/ScrollProgress'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { Home } from './pages/Home'
 import { Footer } from './sections/Footer'
@@ -14,6 +17,9 @@ function App() {
       <LanguageProvider>
         <BrowserRouter>
           <div className="relative min-h-screen bg-paper text-ink">
+            <AnimatedBackground />
+            <ScrollProgress />
+            <CursorGlow />
             <Navbar />
             <main>
               <Suspense fallback={null}>

@@ -30,8 +30,8 @@ export const profile: Profile = {
     url: 'https://t.me/Murodov_777',
   },
   instagram: {
-    label: '@axci_7777',
-    url: 'https://www.instagram.com/axci_7777/',
+    label: '@axrormurodov_7',
+    url: 'https://www.instagram.com/axrormurodov_7/',
   },
   github: {
     label: 'github.com/murodovaxror9-coder',

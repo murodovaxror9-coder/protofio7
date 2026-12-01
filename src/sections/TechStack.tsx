@@ -1,29 +1,33 @@
+import { Reveal } from '../components/ui/Reveal'
 import { SectionShell } from '../components/ui/SectionHeading'
-import { CurrentlyLearning } from './CurrentlyLearning'
 import { techStack } from '../data/techStack'
 import { useT } from '../hooks/useT'
+import { CurrentlyLearning } from './CurrentlyLearning'
 
 export function TechStack() {
   const t = useT()
 
   return (
-    <SectionShell id="tech" title={t('tech.title')}>
-      <dl className="border-b border-line">
-        {techStack.map((group) => (
-          <div key={group.id} className="grid gap-3 border-t border-line py-5 sm:grid-cols-[12rem_1fr] sm:gap-6">
-            <dt className="font-semibold">{t(group.titleKey)}</dt>
-            <dd className="m-0">
-              <ul className="flex flex-wrap gap-2">
+    <SectionShell id="tech" title={t('tech.title')} index="02" subtitle={t('tech.subtitle')}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {techStack.map((group, gi) => (
+          <Reveal key={group.id} delay={gi * 0.08}>
+            <div className="glass spotlight-card h-full rounded-xl p-5 transition-transform hover:-translate-y-1">
+              <h3 className="display text-base">{t(group.titleKey)}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li key={item} className="rounded-[4px] border border-line bg-surface px-2.5 py-1 text-[0.9rem]">
+                  <li
+                    key={item}
+                    className="rounded-full border border-line px-3 py-1 text-[0.85rem] transition-colors hover:border-accent hover:text-accent"
+                  >
                     {item}
                   </li>
                 ))}
               </ul>
-            </dd>
-          </div>
+            </div>
+          </Reveal>
         ))}
-      </dl>
+      </div>
 
       <CurrentlyLearning />
     </SectionShell>

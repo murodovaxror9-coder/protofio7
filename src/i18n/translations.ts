@@ -7,6 +7,7 @@ export const translations = {
       tech: 'Texnologiyalar',
       experience: 'Tajriba',
       projects: 'Formo',
+      otherProjects: 'Loyihalar',
       ai: 'AI vositalar',
       contact: 'Aloqa',
       hireMe: 'Ish taklif qiling',
@@ -16,10 +17,10 @@ export const translations = {
       greeting: 'Salom, men',
       role: 'Full Stack dasturchi',
       city: 'Toshkent',
-      typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer'],
+      typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer', 'Software Engineer', 'Mobile Developer', 'DevOps Engineer'],
       description:
         "Zamonaviy, tez va chiroyli veb-ilovalar yarataman. React, TypeScript, Tailwind CSS va Node.js — mening kundalik qurollarim.",
-      ctaPrimary: 'Formo loyihasi',
+      ctaPrimary: 'Loyihalarim',
       ctaSecondary: 'Bog’lanish',
       ctaResume: 'Rezyume',
       stats: {
@@ -94,6 +95,13 @@ export const translations = {
       formSuccess: 'So‘rovingiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.',
       formError: 'Yuborilmadi. Internet aloqasini tekshirib, qayta yuboring.',
     },
+    otherProjects: {
+      title: 'Boshqa loyihalarim',
+      subtitle: 'GitHub’dagi ishlarim',
+      description: 'Turli sohalar uchun yaratgan amaliy loyihalarim — har biri real muammoni hal qilish uchun qurilgan.',
+      viewSite: 'Saytga o‘tish',
+      viewCode: 'Kodni ko‘rish',
+    },
     testimonials: {
       title: 'Tavsiyalar',
       eyebrow: '07 / Fikrlar',
@@ -149,6 +157,7 @@ export const translations = {
       tech: 'Tech Stack',
       experience: 'Experience',
       projects: 'Formo',
+      otherProjects: 'Projects',
       ai: 'AI Tools',
       contact: 'Contact',
       hireMe: 'Hire me',
@@ -158,10 +167,10 @@ export const translations = {
       greeting: "Hi, I'm",
       role: 'Full Stack Developer',
       city: 'Tashkent',
-      typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer'],
+      typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer', 'Software Engineer', 'Mobile Developer', 'DevOps Engineer'],
       description:
         'I build modern, fast and beautiful web applications. React, TypeScript, Tailwind CSS and Node.js are my everyday tools.',
-      ctaPrimary: 'Formo Project',
+      ctaPrimary: 'My Projects',
       ctaSecondary: 'Get in Touch',
       ctaResume: 'Resume',
       stats: {
@@ -235,6 +244,13 @@ export const translations = {
       formSending: 'Sending...',
       formSuccess: "Your request was received! We'll get back to you soon.",
       formError: 'Not sent. Check your connection and try again.',
+    },
+    otherProjects: {
+      title: 'Other Projects',
+      subtitle: 'My work on GitHub',
+      description: 'Hands-on projects I’ve built across different domains — each one solving a real problem.',
+      viewSite: 'Visit site',
+      viewCode: 'View code',
     },
     testimonials: {
       title: 'Recommendations',

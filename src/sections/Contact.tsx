@@ -1,5 +1,6 @@
 import { Loader2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { Reveal } from '../components/ui/Reveal'
 import { SectionShell } from '../components/ui/SectionHeading'
 import { profile } from '../data/profile'
 import { useT } from '../hooks/useT'
@@ -52,32 +53,35 @@ export function Contact() {
   }
 
   return (
-    <SectionShell id="contact" title={t('contact.title')}>
+    <SectionShell id="contact" title={t('contact.title')} index="07" subtitle={t('contact.subtitle')}>
       <p className="max-w-[56ch] text-xl leading-relaxed">{t('contact.description')}</p>
 
-      <div className="mt-10 grid gap-10 xl:grid-cols-2">
-        <dl className="m-0 border-b border-line">
-          {channels.map((c) => (
-            <div key={c.label} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line py-4">
-              <dt className="text-[0.95rem] text-muted">{c.label}</dt>
-              <dd className="m-0 font-medium">
-                {c.href ? (
-                  <a
-                    href={c.href}
-                    className="text-link"
-                    {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  >
-                    {c.value}
-                  </a>
-                ) : (
-                  c.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <div className="mt-10 grid gap-6 xl:grid-cols-2">
+        <Reveal delay={0.1} className="glass glow-border rounded-2xl p-2">
+          <dl className="m-0">
+            {channels.map((c) => (
+              <div key={c.label} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line px-4 py-4 first:border-t-0">
+                <dt className="text-[0.95rem] text-muted">{c.label}</dt>
+                <dd className="m-0 font-medium">
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      className="text-link"
+                      {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {c.value}
+                    </a>
+                  ) : (
+                    c.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <Reveal delay={0.2}>
+        <form onSubmit={handleSubmit} className="glass glow-border spotlight-card space-y-5 rounded-2xl p-6">
           <div>
             <label htmlFor="name" className="field-label">
               {t('contact.formName')}
@@ -138,6 +142,7 @@ export function Contact() {
             {status === 'error' && <span className="text-red-600 dark:text-red-400">{t('contact.formError')}</span>}
           </p>
         </form>
+        </Reveal>
       </div>
     </SectionShell>
   )
