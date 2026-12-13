@@ -41,7 +41,7 @@ export function SectionShell({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative border-t border-line py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <SectionHeading id={`${id}-title`} title={title} index={index} subtitle={subtitle} />
         {children}
       </div>

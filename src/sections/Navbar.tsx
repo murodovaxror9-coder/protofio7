@@ -27,6 +27,13 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isMenuOpen])
+
   const closeMenu = () => setIsMenuOpen(false)
   const isActive = (id: string) => isHome && (activeId === id || (id === 'ai' && activeId === 'ai-tools'))
 
@@ -36,22 +43,22 @@ export function Navbar() {
         isScrolled || isMenuOpen ? 'glass shadow-[0_8px_30px_-15px_rgba(0,0,0,0.3)]' : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <a href="/#top" className="group flex items-center gap-2.5 rounded-md">
           <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full rounded-full bg-accent-2 opacity-75" style={{ animation: 'pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-br from-accent-1 to-accent-3" />
           </span>
-          <span className="display text-[1.05rem] transition-colors group-hover:text-gradient">{profile.name}</span>
+          <span className="display whitespace-nowrap text-[1.05rem] transition-colors group-hover:text-gradient">{profile.name}</span>
         </a>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-0.5 xl:flex">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
               aria-current={isActive(item.id) ? 'true' : undefined}
-              className={`relative rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors ${
+              className={`relative whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] font-medium transition-colors ${
                 isActive(item.id) ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
@@ -68,22 +75,22 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <LanguageToggle />
           <ThemeToggle />
           <Magnetic className="ml-1">
-            <a href="/#contact" className="btn btn-primary px-4 py-2.5 text-sm">
+            <a href="/#contact" className="btn btn-primary whitespace-nowrap px-4 py-2.5 text-sm">
               {t('nav.hireMe')}
             </a>
           </Magnetic>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
-            aria-label="Menu"
+            aria-label={t('footer.menu')}
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((v) => !v)}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent"
@@ -100,7 +107,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden lg:hidden"
+            className="overflow-hidden xl:hidden"
           >
             <div className="flex flex-col px-5 pb-5 sm:px-8">
               {navItems.map((item, i) => (

@@ -21,9 +21,10 @@ export function useTypingEffect(words: string[], options: Options = {}) {
     if (!isDeleting && text === currentWord) {
       timeout = setTimeout(() => setIsDeleting(true), pauseDuration)
     } else if (isDeleting && text === '') {
-      setIsDeleting(false)
-      setWordIndex((prev) => (prev + 1) % words.length)
-      timeout = setTimeout(() => {}, typingSpeed)
+      timeout = setTimeout(() => {
+        setIsDeleting(false)
+        setWordIndex((prev) => (prev + 1) % words.length)
+      }, typingSpeed)
     } else {
       const next = isDeleting
         ? currentWord.slice(0, text.length - 1)

@@ -15,7 +15,7 @@ export function About() {
       icon: Mail,
       label: t('about.emailLabel'),
       value: (
-        <a href={`mailto:${profile.email}`} className="text-link">
+        <a href={`mailto:${profile.email}`} className="text-link break-all">
           {profile.email}
         </a>
       ),
@@ -39,14 +39,14 @@ export function About() {
         <p className="text-muted">{t('about.paragraph3')}</p>
       </Reveal>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {facts.map((fact, i) => (
           <Reveal key={fact.label} delay={0.1 + i * 0.07}>
             <div className="glass spotlight-card flex items-start gap-3 rounded-xl p-4 transition-transform hover:-translate-y-1">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent">
                 <fact.icon size={17} aria-hidden="true" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <dt className="text-[0.85rem] text-muted">{fact.label}</dt>
                 <dd className="m-0 font-medium">{fact.value}</dd>
               </div>

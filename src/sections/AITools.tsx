@@ -18,8 +18,8 @@ export function AITools() {
   const t = useT()
 
   return (
-    <SectionShell id="ai-tools" title={t('aiTools.title')} index="05" subtitle={t('aiTools.subtitle')}>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <SectionShell id="ai-tools" title={t('aiTools.title')} index="06" subtitle={t('aiTools.subtitle')}>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {aiTools.map((tool, i) => {
           const Icon = icons[tool.id] ?? Bot
           return (

@@ -2,31 +2,22 @@
 
 ## Portfolio content
 
-- **Projects section:** shows a single real project, Formo (`src/sections/Projects.tsx`),
-  a custom sports-jersey design/ordering platform at formo.uz. The card's
-  description and live-site link live directly in `translations.ts` and
-  `Projects.tsx` (no separate projects data file).
-- **Recommendations:** add real quotes to `src/data/testimonials.ts` with `id`,
-  `name`, localized `role` and `quote`, and `approvedForPublication: true` after
-  the author agrees to publication. Unapproved entries stay hidden. An empty
-  collection shows an invitation to share feedback, not sample testimonials.
-- **Currently learning:** edit `src/data/learning.ts` to match what you're
-  actually learning right now.
-- **Hero stats:** `src/data/stats.ts` numbers (projects shipped, technologies,
-  coffee) are manually maintained — keep them in sync with reality.
-- **Experience dates:** `experience.marsIt.period` / `experience.freelance.period`
-  in `src/i18n/translations.ts` currently just say "Ongoing" — add a real
-  start date once you have one to commit to.
-- **Social links:** `profile.linkedin`/`profile.telegram` in `src/data/profile.ts`
-  are placeholders until you set real URLs — the Hero, Footer and Contact socials
-  stay hidden until then (`src/utils/projectUrl.ts`'s `isLinkAvailable`).
-- **Forms:** both the Contact form (`src/sections/Contact.tsx`) and the Formo
-  order form (`src/sections/Projects.tsx`) send through the `/api/send-telegram`
-  serverless function, each to its own Telegram bot so the two message streams
-  never mix. Tokens must only ever live server-side. See `.env.example` and set
-  `TELEGRAM_FORMO_BOT_TOKEN`/`TELEGRAM_FORMO_CHAT_ID` and
-  `TELEGRAM_CONTACT_BOT_TOKEN`/`TELEGRAM_CONTACT_CHAT_ID` in Vercel's Environment
-  Variables, never with a `VITE_` prefix (that would ship the tokens to the browser).
+All content lives in `src/data/*` and `src/i18n/translations.ts` (Uzbek + English).
+
+- **Projects:** `src/data/otherProjects.ts`. Each project has a `category`
+  (`fullstack` / `web` / `game`, used by the filter buttons), optional `url`
+  (live demo) and `repo`, and `featured: true` for the badge.
+- **Services:** `src/data/services.ts` lists the cards; their text is under
+  `services.items` in `translations.ts`.
+- **Recommendations:** add real quotes to `src/data/testimonials.ts` with
+  `approvedForPublication: true` after the author agrees. Empty list shows an
+  invitation to send feedback, never sample quotes.
+- **Currently learning / hero stats / experience dates:** `src/data/learning.ts`,
+  `src/data/stats.ts`, and `experience.*.period` in `translations.ts`.
+- **Contact form:** posts to the `/api/send-telegram` serverless function. Set
+  `TELEGRAM_CONTACT_BOT_TOKEN` / `TELEGRAM_CONTACT_CHAT_ID` in Vercel's
+  Environment Variables (never with a `VITE_` prefix). The API validates email
+  format and field lengths and drops submissions that fill the hidden honeypot.
 
 Run `npm run dev` to preview, `npm run build` to compile, and `npm run lint` to lint.
 

@@ -5,13 +5,26 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
 }
 
+const LIMITS = { name: 100, email: 200, message: 2000, phone: 40, size: 10, note: 1000 }
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+function tooLong(fields) {
+  return Object.entries(fields).some(([key, value]) => typeof value === 'string' && value.trim().length > LIMITS[key])
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { type } = req.body ?? {}
+  const { type, website } = req.body ?? {}
+
+  // Honeypot field: real visitors never see it, so a filled value means a bot.
+  // Answer 200 so the bot doesn't retry, but send nothing.
+  if (typeof website === 'string' && website.trim()) {
+    return res.status(200).json({ ok: true })
+  }
   const isFormoOrder = type === 'formo-order'
 
   const botToken = isFormoOrder ? process.env.TELEGRAM_FORMO_BOT_TOKEN : process.env.TELEGRAM_CONTACT_BOT_TOKEN
@@ -37,6 +50,9 @@ export default async function handler(req, res) {
     ) {
       return res.status(400).json({ error: 'Invalid form data' })
     }
+    if (tooLong({ name, phone, size, note })) {
+      return res.status(413).json({ error: 'Form data too long' })
+    }
 
     text =
       `<b>Yangi buyurtma so‘rovi — Formo</b>\n\n` +
@@ -53,9 +69,13 @@ export default async function handler(req, res) {
       typeof message !== 'string' ||
       !name.trim() ||
       !email.trim() ||
-      !message.trim()
+      !message.trim() ||
+      !EMAIL_RE.test(email.trim())
     ) {
       return res.status(400).json({ error: 'Invalid form data' })
+    }
+    if (tooLong({ name, email, message })) {
+      return res.status(413).json({ error: 'Form data too long' })
     }
 
     text =

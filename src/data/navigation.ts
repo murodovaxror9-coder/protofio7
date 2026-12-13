@@ -6,6 +6,7 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { id: 'about', labelKey: 'nav.about', href: '/#about' },
+  { id: 'services', labelKey: 'nav.services', href: '/#services' },
   { id: 'tech', labelKey: 'nav.tech', href: '/#tech' },
   { id: 'experience', labelKey: 'nav.experience', href: '/#experience' },
   { id: 'other-projects', labelKey: 'nav.otherProjects', href: '/#other-projects' },

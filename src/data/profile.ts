@@ -19,7 +19,7 @@ export interface Profile {
 
 export const profile: Profile = {
   name: 'Axror Murodov',
-  brand: 'murodov.dev',
+  brand: 'axrordev.uz',
   domain: 'axrordev.uz',
   location: 'Tashkent, Uzbekistan',
   email: 'axror6495@gmail.com',

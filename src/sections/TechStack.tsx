@@ -8,8 +8,8 @@ export function TechStack() {
   const t = useT()
 
   return (
-    <SectionShell id="tech" title={t('tech.title')} index="02" subtitle={t('tech.subtitle')}>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <SectionShell id="tech" title={t('tech.title')} index="03" subtitle={t('tech.subtitle')}>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {techStack.map((group, gi) => (
           <Reveal key={group.id} delay={gi * 0.08}>
             <div className="glass spotlight-card h-full rounded-xl p-5 transition-transform hover:-translate-y-1">

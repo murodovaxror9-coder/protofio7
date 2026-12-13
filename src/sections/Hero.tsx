@@ -41,7 +41,7 @@ function StatItem({ value, suffix, label, delay }: { value: number; suffix: stri
 
 export function Hero() {
   const t = useT()
-  const { dict } = useLanguage()
+  const { dict, lang } = useLanguage()
   const typingRoles = dict.hero.typingRoles as unknown as string[]
   const typedText = useTypingEffect(typingRoles)
 
@@ -169,7 +169,8 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <TerminalCard className="max-w-sm" />
+          {/* key resets the greeting lines when the language changes */}
+          <TerminalCard key={lang} className="max-w-sm" />
         </div>
       </div>
 
@@ -181,7 +182,7 @@ export function Hero() {
       >
         <a
           href="#about"
-          aria-label="Scroll down"
+          aria-label={t('footer.scrollDown')}
           className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
           style={{ animation: 'float-y 2.4s ease-in-out infinite' }}
         >

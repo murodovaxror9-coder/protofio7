@@ -7,7 +7,7 @@ export function Experience() {
   const t = useT()
 
   return (
-    <SectionShell id="experience" title={t('experience.title')} index="03" subtitle={t('experience.subtitle')}>
+    <SectionShell id="experience" title={t('experience.title')} index="04" subtitle={t('experience.subtitle')}>
       <ol className="relative ml-2 border-l" style={{ borderColor: 'color-mix(in srgb, var(--accent) 35%, var(--line))' }}>
         {experience.map((item, i) => (
           <motion.li

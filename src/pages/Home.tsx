@@ -4,6 +4,7 @@ import { Contact } from '../sections/Contact'
 import { Experience } from '../sections/Experience'
 import { Hero } from '../sections/Hero'
 import { OtherProjects } from '../sections/OtherProjects'
+import { Services } from '../sections/Services'
 import { TechStack } from '../sections/TechStack'
 import { Testimonials } from '../sections/Testimonials'
 
@@ -12,6 +13,7 @@ export function Home() {
     <>
       <Hero />
       <About />
+      <Services />
       <TechStack />
       <Experience />
       <OtherProjects />
