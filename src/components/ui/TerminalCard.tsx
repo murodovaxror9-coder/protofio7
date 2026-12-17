@@ -45,8 +45,8 @@ function runCommand(raw: string, lang: 'uz' | 'en'): string[] | 'clear' {
 
   if (cmd === 'whoami') {
     return lang === 'uz'
-      ? [`${profile.name} — Full Stack dasturchi, ${profile.location}.`]
-      : [`${profile.name} — Full Stack Developer, based in ${profile.location}.`]
+      ? [`${profile.name} — Full Stack va Game dasturchi, ${profile.location}.`]
+      : [`${profile.name} — Full Stack & Game Developer, based in ${profile.location}.`]
   }
 
   if (cmd === 'skills' || cmd === 'stack' || cmd === 'cat stack.json') {
@@ -77,7 +77,7 @@ export function TerminalCard({ className = '' }: { className?: string }) {
   const { lang } = useLanguage()
   const [history, setHistory] = useState<Line[]>([
     { type: 'cmd', text: 'whoami' },
-    { type: 'out', text: lang === 'uz' ? `${profile.name} — Full Stack dasturchi` : `${profile.name} — Full Stack Developer` },
+    { type: 'out', text: lang === 'uz' ? `${profile.name} — Full Stack va Game dasturchi` : `${profile.name} — Full Stack & Game Developer` },
     { type: 'cmd', text: 'help' },
     ...buildHelp(lang).map((text): Line => ({ type: 'out', text })),
   ])

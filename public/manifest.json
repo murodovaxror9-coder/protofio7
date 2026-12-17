@@ -1,7 +1,7 @@
 {
-  "name": "Axror Murodov — Full Stack Developer",
+  "name": "Axror Murodov — Full Stack & Game Developer",
   "short_name": "Axror Murodov",
-  "description": "Axror Murodov — Toshkentda joylashgan Full Stack dasturchi. React, TypeScript, Tailwind CSS va Node.js.",
+  "description": "Axror Murodov — Toshkentda joylashgan Full Stack va Game dasturchi. React, TypeScript, Tailwind CSS va Node.js.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

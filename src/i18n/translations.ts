@@ -15,9 +15,9 @@ export const translations = {
     hero: {
       badge: 'Ish uchun ochiqman',
       greeting: 'Salom, men',
-      role: 'Full Stack dasturchi',
+      role: 'Full Stack va Game dasturchi',
       city: 'Toshkent',
-      typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer', 'Telegram Bot Developer'],
+      typingRoles: ['Full Stack Developer', 'Game Developer', 'React Developer', 'Node.js Developer', 'Telegram Bot Developer'],
       description:
         "Zamonaviy, tez va chiroyli veb-ilovalar yarataman. React, TypeScript, Tailwind CSS va Node.js — mening kundalik qurollarim.",
       ctaPrimary: 'Loyihalarim',
@@ -31,7 +31,7 @@ export const translations = {
       terminal: {
         title: 'terminal — zsh',
         whoamiCmd: '$ whoami',
-        whoamiResult: 'axror_murodov — Full Stack Developer',
+        whoamiResult: 'axror_murodov — Full Stack & Game Developer',
         catCmd: '$ cat stack.json',
       },
     },
@@ -39,7 +39,7 @@ export const translations = {
       title: 'Men haqimda',
       subtitle: 'Meni tanishtiraman',
       paragraph1:
-        'Salom! Men Axror Murodov — Toshkentda (O‘zbekiston) joylashgan Full Stack dasturchiman. Foydalanuvchi tajribasi yaxshi bo‘lgan, tez va barqaror interfeyslar hamda backend xizmatlarini yaratishga qiziqaman.',
+        'Salom! Men Axror Murodov — Toshkentda (O‘zbekiston) joylashgan Full Stack va Game dasturchiman. Foydalanuvchi tajribasi yaxshi bo‘lgan, tez va barqaror interfeyslar hamda backend xizmatlarini yaratishga qiziqaman.',
       paragraph2:
         'Hozirda Mars IT School bilan hamkorlikda bilim va tajribamni oshirib bormoqdaman. React va TypeScript ekotizimida loyihalar ustida ishlash, real muammolarni interfeys darajasida hal qilishni yoqtiraman.',
       paragraph3:
@@ -177,9 +177,9 @@ export const translations = {
     hero: {
       badge: 'Available for work',
       greeting: "Hi, I'm",
-      role: 'Full Stack Developer',
+      role: 'Full Stack & Game Developer',
       city: 'Tashkent',
-      typingRoles: ['Full Stack Developer', 'React Developer', 'Node.js Developer', 'Telegram Bot Developer'],
+      typingRoles: ['Full Stack Developer', 'Game Developer', 'React Developer', 'Node.js Developer', 'Telegram Bot Developer'],
       description:
         'I build modern, fast and beautiful web applications. React, TypeScript, Tailwind CSS and Node.js are my everyday tools.',
       ctaPrimary: 'My Projects',
@@ -193,7 +193,7 @@ export const translations = {
       terminal: {
         title: 'terminal — zsh',
         whoamiCmd: '$ whoami',
-        whoamiResult: 'axror_murodov — Full Stack Developer',
+        whoamiResult: 'axror_murodov — Full Stack & Game Developer',
         catCmd: '$ cat stack.json',
       },
     },
@@ -201,7 +201,7 @@ export const translations = {
       title: 'About Me',
       subtitle: 'Get to know me',
       paragraph1:
-        "Hi! I'm Axror Murodov, a Full Stack Developer based in Tashkent, Uzbekistan. I love building fast, reliable interfaces and the backend services behind them.",
+        "Hi! I'm Axror Murodov, a Full Stack & Game Developer based in Tashkent, Uzbekistan. I love building fast, reliable interfaces and the backend services behind them.",
       paragraph2:
         "I'm currently growing my skills together with Mars IT School. I enjoy working in the React and TypeScript ecosystem, solving real problems at the interface level.",
       paragraph3:
