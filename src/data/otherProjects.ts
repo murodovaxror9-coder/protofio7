@@ -56,6 +56,17 @@ export const otherProjects: OtherProject[] = [
     featured: true,
   },
   {
+    id: 'bozorcha-3d',
+    name: 'Bozorcha 3D',
+    description: {
+      uz: 'Brauzerda ishlaydigan 3D virtual supermarket: aravacha bilan rastalar bo‘ylab yurish, 145 ta mahsulot (50 xil ichimlik bilan), bosib savatga solish va kassada to‘lash. Instancing va LOD hisobiga silliq ishlaydi.',
+      en: 'A 3D virtual supermarket in the browser: walk the aisles with a shopping cart, 145 products (including 50 drinks), click to add items to the cart and pay at the checkout. Instancing and LOD keep it smooth.',
+    },
+    url: 'https://bozorcha-3d.vercel.app',
+    tags: ['Three.js', 'WebGL', 'JavaScript'],
+    category: 'web',
+  },
+  {
     id: 'oqim',
     name: 'Oqim',
     description: {
