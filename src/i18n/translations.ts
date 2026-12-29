@@ -9,6 +9,7 @@ export const translations = {
       experience: 'Tajriba',
       otherProjects: 'Loyihalar',
       ai: 'AI vositalar',
+      certificates: 'Sertifikatlar',
       contact: 'Aloqa',
       hireMe: 'Ish taklif qiling',
     },
@@ -126,6 +127,11 @@ export const translations = {
       cursor: 'AI asosidagi kod muharriri — loyiha ichida tezkor o‘zgarishlar kiritish uchun.',
       copilot: 'Kod yozish jarayonida avtomatik tugallash va takliflar uchun.',
     },
+    certificates: {
+      title: 'Sertifikatlar',
+      subtitle: 'Tasdiqlangan bilimlarim',
+      verify: 'Haqiqiyligini tekshirish',
+    },
     contact: {
       title: 'Bog‘lanish',
       subtitle: 'Loyihangiz bormi? Yozing!',
@@ -171,6 +177,7 @@ export const translations = {
       experience: 'Experience',
       otherProjects: 'Projects',
       ai: 'AI Tools',
+      certificates: 'Certificates',
       contact: 'Contact',
       hireMe: 'Hire me',
     },
@@ -287,6 +294,11 @@ export const translations = {
       chatgpt: 'I use it for quickly testing ideas and working with text.',
       cursor: 'An AI-powered code editor for making fast changes inside a project.',
       copilot: 'For autocompletion and suggestions while writing code.',
+    },
+    certificates: {
+      title: 'Certificates',
+      subtitle: 'Verified learning',
+      verify: 'Verify certificate',
     },
     contact: {
       title: 'Contact',

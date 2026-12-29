@@ -69,7 +69,7 @@ export function Contact() {
   }
 
   return (
-    <SectionShell id="contact" title={t('contact.title')} index="08" subtitle={t('contact.subtitle')}>
+    <SectionShell id="contact" title={t('contact.title')} index="09" subtitle={t('contact.subtitle')}>
       <p className="max-w-[56ch] text-xl leading-relaxed">{t('contact.description')}</p>
 
       <div className="mt-10 grid gap-6 xl:grid-cols-2">

@@ -15,7 +15,7 @@ export function Testimonials() {
   )
 
   return (
-    <SectionShell id="testimonials" title={t('testimonials.title')} index="07">
+    <SectionShell id="testimonials" title={t('testimonials.title')} index="08">
       {published.length ? (
         <>
           <p className="max-w-[62ch] text-muted">{t('testimonials.description')}</p>

@@ -9,6 +9,8 @@ All content lives in `src/data/*` and `src/i18n/translations.ts` (Uzbek + Englis
   (live demo) and `repo`, and `featured: true` for the badge.
 - **Services:** `src/data/services.ts` lists the cards; their text is under
   `services.items` in `translations.ts`.
+- **Certificates:** `src/data/certificates.ts`; images go in
+  `public/certificates/` (1320×900 WebP).
 - **Recommendations:** add real quotes to `src/data/testimonials.ts` with
   `approvedForPublication: true` after the author agrees. Empty list shows an
   invitation to send feedback, never sample quotes.

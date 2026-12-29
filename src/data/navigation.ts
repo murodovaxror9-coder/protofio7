@@ -11,5 +11,6 @@ export const navItems: NavItem[] = [
   { id: 'experience', labelKey: 'nav.experience', href: '/#experience' },
   { id: 'other-projects', labelKey: 'nav.otherProjects', href: '/#other-projects' },
   { id: 'ai', labelKey: 'nav.ai', href: '/#ai-tools' },
+  { id: 'certificates', labelKey: 'nav.certificates', href: '/#certificates' },
   { id: 'contact', labelKey: 'nav.contact', href: '/#contact' },
 ]
