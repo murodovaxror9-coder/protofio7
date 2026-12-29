@@ -37,6 +37,7 @@ export const otherProjects: OtherProject[] = [
       uz: 'IELTS Academic va CEFR Multilevel Reading mock testlari platformasi: Telegram bot orqali parolsiz kirish, talaba paneli, o‘quv markazlari uchun guruh va topshiriqlar (B2B), admin panel.',
       en: 'A mock test platform for IELTS Academic and CEFR Multilevel Reading: passwordless login via a Telegram bot, a student dashboard, groups and assignments for learning centres (B2B), and an admin panel.',
     },
+    url: 'https://ielts.axrordev.uz',
     repo: 'https://github.com/murodovaxror9-coder/Ieltsmock',
     tags: ['React', 'Express', 'Turso', 'grammY'],
     category: 'fullstack',
