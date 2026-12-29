@@ -131,6 +131,7 @@ export const translations = {
       title: 'Sertifikatlar',
       subtitle: 'Tasdiqlangan bilimlarim',
       verify: 'Haqiqiyligini tekshirish',
+      viewImage: 'Sertifikatni kattalashtirib ko‘rish',
     },
     contact: {
       title: 'Bog‘lanish',
@@ -299,6 +300,7 @@ export const translations = {
       title: 'Certificates',
       subtitle: 'Verified learning',
       verify: 'Verify certificate',
+      viewImage: 'View full-size certificate',
     },
     contact: {
       title: 'Contact',

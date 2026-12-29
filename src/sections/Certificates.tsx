@@ -13,27 +13,35 @@ export function Certificates() {
 
   return (
     <SectionShell id="certificates" title={t('certificates.title')} index="07" subtitle={t('certificates.subtitle')}>
-      <div className="grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         {certificates.map((certificate, i) => (
-          <Reveal key={certificate.id} delay={i * 0.08}>
-            <GlassCard className="grid items-center gap-6 md:grid-cols-2 md:gap-8">
-              <img
-                src={certificate.image}
-                alt={`${certificate.title} — ${certificate.issuer}`}
-                width={1320}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full rounded-xl border border-line"
-              />
-              <div>
-                <p className="flex items-center gap-2 font-medium text-accent">
-                  <BadgeCheck size={18} aria-hidden="true" /> {certificate.issuer}
-                </p>
-                <h3 className="display mt-2 text-2xl">{certificate.title}</h3>
-                <p className="mono mt-1 text-[0.85rem] text-muted">{certificate.date[lang]}</p>
-                <p className="mt-3 text-muted">{certificate.description[lang]}</p>
-                <Magnetic className="mt-6">
+          <Reveal key={certificate.id} delay={(i % 2) * 0.08}>
+            <GlassCard className="flex h-full flex-col">
+              <a
+                href={certificate.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t('certificates.viewImage')}: ${certificate.title}`}
+                className="block overflow-hidden rounded-xl border border-line transition-colors hover:border-accent"
+              >
+                <img
+                  src={certificate.image}
+                  alt=""
+                  width={1320}
+                  height={934}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[1320/934] h-auto w-full object-cover"
+                />
+              </a>
+              <p className="mt-5 flex items-center gap-2 text-[0.95rem] font-medium text-accent">
+                <BadgeCheck size={18} aria-hidden="true" /> {certificate.issuer}
+              </p>
+              <h3 className="display mt-1.5 text-xl">{certificate.title}</h3>
+              <p className="mono mt-1 text-[0.85rem] text-muted">{certificate.date[lang]}</p>
+              <p className="mt-3 flex-1 text-[0.95rem] text-muted">{certificate.description[lang]}</p>
+              {certificate.verifyUrl && (
+                <Magnetic className="mt-5 self-start">
                   <a
                     href={certificate.verifyUrl}
                     target="_blank"
@@ -43,7 +51,7 @@ export function Certificates() {
                     {t('certificates.verify')} <ExternalLink size={14} aria-hidden="true" />
                   </a>
                 </Magnetic>
-              </div>
+              )}
             </GlassCard>
           </Reveal>
         ))}

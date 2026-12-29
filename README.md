@@ -10,7 +10,8 @@ All content lives in `src/data/*` and `src/i18n/translations.ts` (Uzbek + Englis
 - **Services:** `src/data/services.ts` lists the cards; their text is under
   `services.items` in `translations.ts`.
 - **Certificates:** `src/data/certificates.ts`; images go in
-  `public/certificates/` (1320×900 WebP).
+  `public/certificates/` (WebP, 1320px wide).
+  Leave out `verifyUrl` if the issuer has no verification page.
 - **Recommendations:** add real quotes to `src/data/testimonials.ts` with
   `approvedForPublication: true` after the author agrees. Empty list shows an
   invitation to send feedback, never sample quotes.
